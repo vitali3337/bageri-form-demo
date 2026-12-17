@@ -78,6 +78,16 @@ footer{padding:45px 7%;display:flex;justify-content:space-between;align-items:ce
  footer{flex-direction:column;text-align:center;padding:35px 7%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+.event-form{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:28px}
+.event-form label{display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.event-form input,.event-form select,.event-form textarea{width:100%;padding:13px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:0;font-size:14px;letter-spacing:0;text-transform:none}
+.event-form textarea{min-height:100px;resize:vertical}
+.event-form .full{grid-column:1/-1}
+.event-form button{cursor:pointer;justify-self:start}
+.form-note{font-size:11px!important;color:var(--muted)!important;margin-top:4px}
+@media(max-width:760px){.event-form{grid-template-columns:1fr}.event-form .full{grid-column:auto}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"Bageri Form","url":"https://www.bageriform.com/","telephone":"+97145708777","email":"hello@bageriform.com","address":{"@type":"PostalAddress","streetAddress":"GF R08, Building 4, Dubai Design District","addressLocality":"Dubai","addressCountry":"AE"}}
@@ -141,6 +151,17 @@ footer{padding:45px 7%;display:flex;justify-content:space-between;align-items:ce
 <h2>Bring a little Bageri Form to your event.</h2>
 <p>Planning a private gathering, a company event or a special celebration? Let's explore a thoughtful bakery experience for your guests.</p>
 <p>Tell us a little about your occasion and our team can discuss the possibilities with you.</p>
+<form class="event-form" id="event-enquiry">
+<label>Your name<input name="name" autocomplete="name" required placeholder="Your full name"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>Type of event<select name="event" required><option value="">Choose an event</option><option>Private celebration</option><option>Corporate event</option><option>Meeting or workshop</option><option>Other</option></select></label>
+<label>Preferred date<input name="date" type="date" required></label>
+<label>Number of guests<input name="guests" type="number" min="1" max="1000" required placeholder="e.g. 25"></label>
+<label class="full">Tell us about your event<textarea name="message" placeholder="Location, occasion and any details you'd like to share"></textarea></label>
+<button class="btn full" type="submit">Prepare enquiry email</button>
+<p class="form-note full">This demo opens your email application with your enquiry prepared. Nothing is sent automatically.</p>
+</form>
+
 <a class="btn" href="mailto:hello@bageriform.com?subject=Events%20%26%20Catering%20Enquiry">Enquire about events</a>
 </div>
 </section>
@@ -169,6 +190,17 @@ toggle.addEventListener('click',()=>{
  toggle.setAttribute('aria-expanded',String(open));
  toggle.textContent=open?'×':'☰';
 });
+
+document.querySelector('#event-enquiry').addEventListener('submit', function(e) {
+ e.preventDefault();
+ const data = new FormData(this);
+ const fields = ['name','email','event','date','guests','message'];
+ const labels = {name:'Name',email:'Email',event:'Event type',date:'Preferred date',guests:'Number of guests',message:'Message'};
+ const body = fields.map(key => labels[key] + ': ' + (data.get(key) || 'Not provided')).join('\n');
+ const subject = encodeURIComponent('Events & Catering Enquiry — Bageri Form');
+ window.location.href = 'mailto:hello@bageriform.com?subject=' + subject + '&body=' + encodeURIComponent(body);
+});
+
 nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
  nav.classList.remove('open');
  toggle.setAttribute('aria-expanded','false');
